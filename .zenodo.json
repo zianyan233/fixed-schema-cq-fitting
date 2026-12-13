@@ -1,0 +1,22 @@
+{
+  "title": "Weakly most-general conjunctive queries over a fixed schema",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Deciding whether a weakly most-general fitting query exists is EXPTIME-complete over a fixed unary-binary schema, for general unary conjunctive queries and for tree conjunctive queries. The lower bound holds with one fixed six-element negative example and a fixed ordinary tree query that always fits. We address the fixed-schema conjecture in the revised author version of ten Cate, Dalmau, Funk and Lutz and discuss the overlapping statement in their preliminary PODS paper without a priority claim.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "conjunctive queries",
+    "query learning",
+    "computational complexity",
+    "fixed schema",
+    "Lean 4"
+  ],
+  "version": "1.1.0"
+}

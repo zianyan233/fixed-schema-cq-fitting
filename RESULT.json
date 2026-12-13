@@ -1,0 +1,25 @@
+{
+  "status": "SOLVED",
+  "headline": "EXPTIME-completeness of weakly most-general fitting over a fixed unary/binary schema",
+  "source": "https://arxiv.org/pdf/2206.05080v3",
+  "target": "Fixed-schema hardness conjecture before Theorem 5.36",
+  "theorems": [
+    "Existence for unrestricted CQs of arity one is EXPTIME-complete over a fixed schema.",
+    "Existence for tree CQs is EXPTIME-complete over the same schema.",
+    "Separately, both hardness results hold with one fixed six-element negative and the fixed ordinary fitting tree query R(x,y), P(y)."
+  ],
+  "lean_files": [
+    "lean/FixedSchema.lean"
+  ],
+  "verify_cmd": [
+    "python3 verification/check.py",
+    "lake update",
+    "lake exe cache get",
+    "lake env lean -DwarningAsError=true lean/FixedSchema.lean"
+  ],
+  "formal_scope": "Pointed-structure reduction, both final equivalences, cardinalities and ordinary fitting witness. Complexity sources, bit costs and syntactic interpretation are textual.",
+  "axiom_reports": 15,
+  "status_scope": "Preprint result; not peer reviewed. The ordinary fitting promise is not a promise of an already maximal query.",
+  "prior_statement": "PODS 2023 Theorem 5.20(1) already states the fixed-schema and ordinary-fit restrictions for tree CQs. See AUDIT.md for the distinction between its statement, the v2 construction, and the later v3 conjecture. No priority claim.",
+  "version": "1.1.0"
+}

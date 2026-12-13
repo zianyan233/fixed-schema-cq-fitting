@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.96in,top=0.87in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bad}{\mathsf B}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\WMG}{\textsc{wmg}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\rej}{\mathsf{Reject}}
+\newcommand{\TIME}{\textup{\textsc{ExpTime}}}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\Z}{\{0,1\}}
+\title{Weakly most-general conjunctive queries\\over a fixed schema}
+\author{Yuanhongde Wang}
+\date{}
+\hypersetup{pdftitle={Weakly most-general conjunctive queries over a fixed schema},pdfauthor={Yuanhongde Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deciding whether labeled examples admit a weakly most-general fitting conjunctive query remains \TIME-complete over a fixed schema of unary and binary relations. The same is true for tree conjunctive queries. Both lower bounds hold for unary queries, with a single fixed six-element negative example, even when the same two-variable tree query always fits. The reduction represents a tape position in the elements of the positive examples, not in the relation names. A fixed negative example detects two obstructions: finite rejection trees, which can be weakly most-general, and walks to a marked vertex, which can always be lengthened to give a strictly more general fit.
+\end{abstract}
+
+\section{Question and result}
+
+An ordinary fitting query need not admit any maximal generalization among the fitting queries. We exploit this distinction to study the cost of deciding whether such a maximal query exists, even when the cost of finding \emph{some} fitting query is zero.
+
+We use the definitions and numbering of the authors' full version of ten Cate, Dalmau, Funk and Lutz~\cite{cdfl}. Their Theorems~3.39 and~5.36 give \TIME-hardness of existence of weakly most-general fitting conjunctive queries (CQs) and tree CQs, respectively. The paragraph preceding Theorem~5.36 conjectures that the hardness proof can be adapted to a fixed schema. The reduction in their Appendix~E has relation names indexed by a tape position; on one side of that reduction there is no fit at all. The discussion before Theorem~3.39 points out this limitation for the promise that an ordinary fit exists.
+
+\paragraph{Relation to the conference version.}
+The fixed-schema and ordinary-fit restrictions for tree CQ existence were already \emph{stated} in the PODS paper~\cite[Theorem~5.20(1), p.~97]{pods}; we do not claim priority for this statement. That paper refers to a joint proof with Theorem~3.24, whose introductory discussion (p.~94) says that the reduction does not cover the ordinary-fit promise. Indeed, the corresponding extended proof~\cite[Theorem~D.14, pp.~37--38]{v2} uses relation symbols $\ell_{q,a,i},r_{q,a,i}$ indexed by the tape position $i$. On acceptance it gives a pointed homomorphism from the positive product to the negative. By composition, no query mapping to all positives can then exclude the negative. Thus that displayed construction does not establish these two restrictions. We take the later question in~\cite{cdfl} as our target. Our proof treats general and tree CQs together, with a common fixed negative and an explicit fitting query independent of the input.
+
+\begin{theorem}\label{thm:hard}
+There is a fixed finite schema of unary and binary relations for which the following decision problems are \TIME-complete:
+\begin{enumerate}
+\item existence of a weakly most-general fit among all unary CQs;
+\item existence of a weakly most-general fit among tree CQs.
+\end{enumerate}
+The same schema and the same single six-element negative example suffice for both problems. Only the positive examples vary.
+\end{theorem}
+
+\begin{theorem}\label{thm:promise}
+The lower bounds in Theorem~\ref{thm:hard} persist under the additional promise that
+\[
+                     q_0(x) \;:\!-\; R(x,y),\,P(y)
+\]
+fits the examples. Here $R$ and $P$ are fixed relation symbols in the schema. In particular, the promise may supply an ordinary fitting tree CQ explicitly.
+\end{theorem}
+
+Theorem~\ref{thm:hard} addresses the fixed-schema conjecture; Theorem~\ref{thm:promise} adds a different restriction. We do not read an ordinary fit as a weakly most-general fit. The passage before Theorem~5.36 of~\cite{cdfl} literally mentions a promise of the latter kind for tree CQs, which would make the corresponding existence decision tautological. No synthesis result under that promise is intended here. Nor is the claim that \emph{every} fixed schema gives hardness.
+
+\subsection{Conventions and the direction of containment}
+Identify a unary CQ with its finite canonical structure $D$, pointed at its answer variable $o_D$: each distinct body atom is a fact, and the remaining variables are existentially quantified. The answer variable must occur in a fact. A tree CQ has a connected acyclic incidence multigraph, with an edge for each argument position of an atom. In particular, the directions of its binary facts need not point away from the answer variable. General CQs can have cycles, repeated arguments, and disconnected components.
+
+Write $D\to H$ for a fact-preserving map from $D$ to $H$ sending $o_D$ to $o_H$. The query of $D$ returns the distinguished point of $H$ precisely when $D\to H$. By the canonical-instance test~\cite{cm},
+\begin{equation}\label{eq:contain}
+                q_D\subseteq q_Y \quad\Longleftrightarrow\quad Y\to D .
+\end{equation}
+Indeed, containment applied to $D$ gives the map by evaluating at $o_D$; the converse is composition. Given positive examples $D_1,\ldots,D_s$ and one negative example $J$, a fit $D$ satisfies $D\to D_i$ for all $i$ and $D\nrightarrow J$. By Definition~3.8 of~\cite{cdfl}, such a fit in a class $\CC$ is weakly most-general in $\CC$ if
+\begin{equation}\label{eq:wmg}
+  \text{for every fit }Y\in\CC,\qquad Y\to D\ \Longrightarrow\ D\to Y .
+\end{equation}
+The product $\pos=\prod_iD_i$ carries its coordinatewise relations and root. Thus $D\to\pos$ is equivalent to $D\to D_i$ for every $i$. Unused elements of a product can be discarded: every variable that occurs in a fact is sent to an active element. The product is for the proof only.
+
+\section{Two obstructions for one fixed negative example}
+
+Fix a nonempty finite alphabet $\Gamma$. Use unary symbols $\rej,P$, the binary symbol $R$, and binary symbols
+\[
+ L_{m,a,b}\qquad(m\in\{\UU,\EE\},\ a\in\Gamma,\ b\in\Z).
+\]
+Call the latter edges machine edges. Write $x\xrightarrow{m,a,b}y$ for such a fact. A pointed structure is \emph{guarded} if no $\EE$-edge leaves its distinguished point. This condition pulls back along pointed homomorphisms.
+
+For any structure $D$, let $\Bad_D$ be the least vertex set closed under the following rules:
+\begin{enumerate}
+\item $\rej(x)$ implies $x\in\Bad_D$;
+\item $x\xrightarrow{\UU,a,b}y$ with $y\in\Bad_D$ implies $x\in\Bad_D$;
+\item $x\xrightarrow{\EE,a,0}y$ and $x\xrightarrow{\EE,c,1}z$ with $y,z\in\Bad_D$ imply $x\in\Bad_D$.
+\end{enumerate}
+In the last rule the letters need not agree; neither must the witnesses be distinct. Membership means there is a finite derivation. Write $\Hit_D$ if an undirected walk using only $R$-facts leads from $o_D$ to a vertex carrying $P$. A walk of length zero is allowed.
+
+The negative example $J$ has universe $\{0,1,*\}\times\Z$ and root $(0,0)$. For vertices $(u,i),(v,j)$, the relations are given by
+\begin{align*}
+ \rej(u,i)&\iff u=*, &P(u,i)&\iff i=1,\\
+ R((u,i),(v,j))&\iff i=j,\\
+ L_{m,a,b}((u,i),(v,j))&\iff
+          u=* \ \lor\ v\ne *\ \lor\ (m=\EE\ \land\ b\ne u).
+\end{align*}
+In particular $R$ includes all loops. Every vertex occurs in a fact.
+
+\begin{lemma}\label{lem:negative}
+For any guarded pointed structure $D$,
+\[
+         D\nrightarrow J\quad\Longleftrightarrow\quad
+         o_D\in\Bad_D\ \ \text{or}\ \ \Hit_D .
+\]
+\end{lemma}
+\begin{proof}
+Both obstructions are preserved by homomorphisms. In $J$ every vertex in $\Bad_J$ has first coordinate $*$: this follows by induction, since an ordinary first coordinate $u$ requires a non-star target for all $\UU$-edges and for the $\EE$-edge of direction $u$. Also an $R$-walk cannot change the second coordinate. Thus neither obstruction holds at the root of $J$.
+
+Conversely suppose both are absent. Give every vertex in $\Bad_D$ first coordinate $*$. For a vertex $x$ outside $\Bad_D$, choose first coordinate $0$ unless it has an $\EE$-edge of direction $0$ into $\Bad_D$, in which case choose $1$. The third rule prevents an edge of the chosen direction into $\Bad_D$, and the second rule prevents every $\UU$-edge into it. The first rule handles $\rej$. The guard ensures that the root gets $0$. Set the second coordinate to $0$ on the undirected $R$-component of the root and $1$ elsewhere. Since $\Hit_D$ fails, all $P$-vertices have second coordinate $1$. The two assignments together give a pointed homomorphism, with no conditions on disconnected components or on the orientation of the other edges.
+\end{proof}
+
+The guard is essential to this statement. If the only edge out of the root is an $\EE$-edge of direction $0$ to a rejecting leaf, there need be neither obstruction, but the distinguished colour in $J$ forbids the map.
+
+\section{What makes a maximal fit possible?}
+
+A \emph{plan} is a finite rooted out-tree with exactly the following local forms:
+a leaf carrying $\rej$; a vertex with just one child, on a $\UU$-edge; or a vertex with two different children on $\EE$-edges of directions $0,1$ respectively. All machine letters are arbitrary. No facts other than the listed ones are present. Each plan is a safe tree CQ, including the single rejecting leaf. By unfolding a finite derivation with fresh copies of its children, we have
+\begin{equation}\label{eq:unfold}
+  o_D\in\Bad_D \quad\Longleftrightarrow\quad
+  T\to D \text{ for some plan } T .
+\end{equation}
+The converse follows by preserving the derivation on the plan. A special reverse-map property, not just~\eqref{eq:unfold}, is needed for extremality.
+
+\begin{lemma}[Reflection]\label{lem:reflect}
+If $h:D\to T$ is a pointed homomorphism to a plan and $o_D\in\Bad_D$, then $T\to D$.
+\end{lemma}
+\begin{proof}
+For each $x\in\Bad_D$ the subtree at $h(x)$ maps to $D$ with its root sent to $x$. Induct on a finite derivation at $x$. A rejection label can only map to a leaf. A $\UU$-step must map to the only outgoing edge at a one-child node. The two edges used in an $\EE$-step must map to the two different outgoing edges, matched by direction. In each nonterminal case, apply the induction hypothesis to the witnesses and join the resulting maps at $x$. The subtrees have disjoint variables, and their images need not be disjoint. The assertion at $o_D$ gives the result.
+\end{proof}
+
+\begin{lemma}[Stretching]\label{lem:stretch}
+If $\Hit_D$ holds but $P(o_D)$ does not, there exists a tree CQ $Y$ such that
+\[
+            \Hit_Y,\qquad Y\to D,\qquad D\nrightarrow Y .
+\]
+\end{lemma}
+\begin{proof}
+Take a witnessing walk $x_0,\ldots,x_k$ with $k>0$. Append $x_{k-1},x_k$ to it. On $k+3$ fresh vertices $y_0,\ldots,y_{k+2}$ put one $R$-fact on each consecutive pair, oriented so that the new sequence maps to the extended walk in $D$. When both directions work choose either. Point at $y_0$, place $P$ only on $y_{k+2}$, and put no other facts. This gives $Y\to D$ and $\Hit_Y$. A map in the other direction would send the original $k$-step walk to a walk from $y_0$ to $y_{k+2}$ in $k$ steps, impossible since each step changes the index by one. No minimality assumption on the original walk is needed.
+\end{proof}
+
+\begin{theorem}[Structural criterion]\label{thm:criterion}
+Let the only negative example be $J$ and suppose the product $\pos$ of a nonempty list of positive examples is guarded and does not satisfy $P$ at its root. For any class $\CC$ between the tree CQs and all unary CQs, a weakly most-general fit in $\CC$ exists exactly when $o_{\pos}\in\Bad_{\pos}$.
+\end{theorem}
+\begin{proof}
+Suppose first that $o_{\pos}\in\Bad_{\pos}$. By~\eqref{eq:unfold}, take a plan $T\to\pos$. The plan has the first obstruction and cannot map to $J$, so it fits. Now take \emph{any} fitting unary CQ $D$ with $D\to T$. Since $D\to\pos$, it is guarded. Since $T$ has no $P$-facts, neither does $D$. By Lemma~\ref{lem:negative}, $o_D\in\Bad_D$. Lemma~\ref{lem:reflect} gives $T\to D$, as required by~\eqref{eq:wmg}.
+
+Conversely suppose $o_{\pos}\notin\Bad_{\pos}$ and let $D$ be any fit. The map to $\pos$ rules out $o_D\in\Bad_D$ and $P(o_D)$ and gives the guard. Since $D\nrightarrow J$, Lemma~\ref{lem:negative} gives $\Hit_D$. The tree $Y$ of Lemma~\ref{lem:stretch} maps to $D$ and hence to $\pos$, but not to $J$ because of $\Hit_Y$. Thus $Y$ fits, and~\eqref{eq:contain} gives $q_D\subsetneq q_Y$. This defeats every candidate in $\CC$; the assertion also holds if there is no fit.
+\end{proof}
+
+The second obstruction allows fits on the negative side of the decision without creating maximal fits. For example, $q_0$ itself admits a strict generalization by the three-edge path
+\[
+          R(x,y_1),\quad R(y_2,y_1),\quad R(y_2,y_3),\quad P(y_3).
+\]
+The longer path defines a strictly more general query: folding it onto the shorter path gives containment in the direction of~\eqref{eq:contain}. Lengthening an arbitrary directed path without reversing an edge would not give this map.
+
+\section{A fixed schema for alternating computation}
+
+Use a fixed, halting, polynomial-space alternating machine whose word acceptance problem is \TIME-complete. This standard source follows from the alternation theorem~\cite{cks}: choose one \TIME-complete language and one alternating polynomial-space decider for it. For instance, bounded deterministic acceptance with a unary parameter $m$ allowing $2^m$ steps is such a language, by universal simulation and polynomial padding of the exponent. If one starts with finite accepting-tree semantics, a polynomial-bit clock suffices: there are at most exponentially many space-bounded configurations; the least accepting set stabilizes within that many simultaneous rounds, so forcing rejection beyond this depth preserves acceptance. Fixed tracks and a fixed number of tapes can be simulated on one tape in polynomial space. As usual one may duplicate deterministic moves, implement any fixed branching degree by binary choices, and prepend a dummy universal start. Alternatively one can use directly the halting, linear-space source in Appendix~E of~\cite{cdfl}. We do not require strict alternation of successive states.
+
+Write $Q$ for the finite states, $\Gamma$ for the finite tape alphabet and $s\ge 1$ for a polynomially bounded, polynomial-time computable number of tape cells on the given input. A configuration is $(q,h,w)$ with $h\in[s]$ and $w\in\Gamma^s$. The start is $(q_0,h_0,w^0)$. A nonfinal state has mode $m(q)\in\{\UU,\EE\}$ and two moves, indexed by $b\in\Z$. Write
+\[
+                  \delta(q,h,a,b)=(q',h',a')
+\]
+for the new state, new head position and letter written at the old head. This notation incorporates the head displacement; entries leaving the tape on unreachable configurations can be filled arbitrarily. Rejecting configurations have finite derivations from rejecting final states, propagating through a universal configuration if one successor rejects, and through an existential configuration if both reject. Since the machine halts, rejection is nonacceptance. Its word rejection problem is \TIME-complete too, by closure under complement and many-one completeness of acceptance.
+
+\subsection{Positive examples}
+For each $i\in[s]$ make a pointed example $D_i$ whose universe and root are
+\[
+          Q\times [s]\times\Gamma\times\Z,\qquad (q_0,h_0,w^0_i,0).
+\]
+For $v=(q,h,c,j)$ and $v'=(q',h',c',j')$ put $\rej(v)$ if and only if $q$ is a rejecting final state. Set $P(v)$ if and only if $j=1$, and $R(v,v')$ if and only if $(j,j')=(0,1)$. In particular all elements are active. The machine edge $v\xrightarrow{m,a,b}v'$ is present precisely when
+\begin{align*}
+ &q\text{ is nonfinal},\quad m=m(q),\quad (i=h\ \Longrightarrow\ c=a),\\
+ &\delta(q,h,a,b)=(q',h',a'),\qquad
+ c'=\begin{cases}a'&i=h,\\c&i\ne h.\end{cases}
+\end{align*}
+The bits $j,j'$ are unrestricted on machine edges. The head position is stored in an element of $D_i$, never in a relation name. All roots have bit zero, and the initial state is universal. Therefore $\pos$ is guarded and $P(o_{\pos})$ is false.
+
+\begin{lemma}\label{lem:sync}
+The initial machine configuration rejects if and only if $o_{\pos}\in\Bad_{\pos}$.
+\end{lemma}
+\begin{proof}
+Call a tuple synchronized with $(q,h,w)$ if its $i$-th coordinate is $(q,h,w_i,j_i)$ for some bits $j_i$. The product root is synchronized with the start. For any synchronized tuple, $\rej$ holds precisely in a rejecting final state. On any outgoing machine edge the read letter must be $w_h$, since the single factor $D_h$ checks it. All other factors consult the same move because the label, control and head agree. The next tuple is synchronized with the corresponding successor, with precisely the head cell rewritten. Conversely each actual move lifts to such an edge, for instance with all target bits zero.
+
+Inducting on a rejection derivation now gives a derivation of $\Bad$ at the all-zero-bit encoding. In the other direction, induct on a finite $\Bad$-derivation at an arbitrary synchronized tuple. Its premises concern only synchronized successors by the preceding argument. At a two-child rule, even though different letters are permitted in general, both are forced to equal the true read letter. The resulting derivation is exactly a machine rejection. No claim about unsynchronized vertices is necessary.
+\end{proof}
+
+\subsection{Size and completion of the reduction}
+Put $g=|\Gamma|$, $v=2|Q|sg$ and $F(t)=(4g+1)t^2+2t$. The schema has $4g+1$ binary and two unary symbols. The total number of facts is at most
+\begin{equation}\label{eq:size}
+                       sF(v)+F(6)=O(s^3).
+\end{equation}
+Indeed, $F(t)$ counts all possible ground atoms on $t$ elements. One may enumerate those slots, writing a fact exactly when the tests above hold. With the input tape stored in an array, each test uses a bounded number of operations on $O(\log(2+s))$-bit words, since the machine is fixed. Including instance indices, distinguished values and delimiters, the output has $O(s^3\log(2+s))$ bits. Even scanning the input to access each initial letter would only add polynomial time. Repeated examples can be removed without changing which CQs fit. The constructed sample never lists the product, a computation tree or a maximal query.
+
+\begin{proof}[Proof of Theorems~\ref{thm:hard} and~\ref{thm:promise}]
+Lemma~\ref{lem:sync} and Theorem~\ref{thm:criterion} give a polynomial-time many-one reduction from word rejection, simultaneously for both classes. In every positive example, $q_0$ from Theorem~\ref{thm:promise} is witnessed by changing the root bit to $1$ for $y$. In $J$ every $R$-successor of the root has bit zero, so no such witness exists. This proves both lower bounds including the extra promise. The upper bounds follow by restriction of Theorems~3.13 and~5.24 of~\cite{cdfl}, respectively. If one instead asks for a language that also tests the promise, testing the fixed $q_0$ itself takes polynomial time.
+\end{proof}
+
+\section{Verification and scope}
+
+In Lean, the theorems
+\texttt{Machine.arbitrary} and \texttt{Machine.restricted} prove the two existence equivalences, with no bound on the number of cells or on derivation height. The positive witness is a finite plan; the strict improvement in the negative case is a finite oriented path. The result \texttt{Machine.complete} covers every class containing those trees. The auxiliary result \texttt{Machine.promise} gives a fitting two-vertex tree; the fixed syntax of $q_0$ is immediate from the relations above. The formal machine result uses finite rejection semantics even on systems with loops. Only the complexity argument specializes to halting machines.
+
+For clarity, the formal tree predicate uses a root of depth zero, unit depth change on each binary adjacency, a unique lower-depth neighbour at every nonroot, and at most one directed binary fact on each unordered pair. This is exactly the incidence-tree condition in the present schema: paths to parents give connectivity, a deepest vertex on a cycle would have two parents, and subdivisions for binary atoms and leaf attachments for unary atoms preserve treeness. Conversely root distance in the underlying undirected tree gives the predicate. Isolated unused elements allowed in a general pointed structure have no effect: every such element can be sent to the target root. Safety is required for the distinguished variable.
+
+The proof file treats query order by the homomorphism test~\eqref{eq:contain}. It verifies the machine-to-structure equivalence and the carrier cardinalities; the standard source-machine and upper-bound theorems, the syntactic interpretation, and the encoding-time argument~\eqref{eq:size} are supplied in the text, not as assertions of formally verified complexity theory. Independent finite checks enumerate the guarded two-vertex obstruction patterns up to labels with identical effects, test all directed versions of paths through eight edges, and compare the local tables of two-cell machines to direct game iteration. The tests also check both homomorphism directions on all fact subsets of a two-copy expansion of a branching plan. These checks are not used to infer generality.
+
+\begin{thebibliography}{9}
+\bibitem{cdfl}
+B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
+Extremal fitting problems for conjunctive queries.
+\emph{Journal of the ACM} 73(6), 2026.
+\href{https://doi.org/10.1145/3858670}{doi:10.1145/3858670}.
+Numbering and problem statements here refer to
+\href{https://arxiv.org/abs/2206.05080v3}{arXiv:2206.05080v3}, 24 September 2025.
+
+\bibitem{pods}
+B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
+Extremal fitting problems for conjunctive queries.
+In \emph{PODS}, pp.~89--98, 2023.
+\href{https://doi.org/10.1145/3584372.3588655}{doi:10.1145/3584372.3588655}.
+
+\bibitem{v2}
+B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
+Extremal fitting problems for conjunctive queries.
+Extended version, \href{https://arxiv.org/abs/2206.05080v2}{arXiv:2206.05080v2}, 15 April 2023.
+
+\bibitem{cks}
+A.~K. Chandra, D.~Kozen and L.~J. Stockmeyer.
+Alternation. \emph{Journal of the ACM} 28(1):114--133, 1981.
+\href{https://doi.org/10.1145/322234.322243}{doi:10.1145/322234.322243}.
+
+\bibitem{cm}
+A.~K. Chandra and P.~M. Merlin.
+Optimal implementation of conjunctive queries in relational data bases.
+In \emph{STOC}, pp.~77--90, 1977.
+\end{thebibliography}
+\end{document}

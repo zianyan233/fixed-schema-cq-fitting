@@ -1,0 +1,7 @@
+guarded two-point graphs: 65536 negative non-homs: 57856
+guard necessity: verified
+all oriented paths of lengths 1..8 stretched strictly: 510
+two-cell transition tables: 512; synchronized state/bit checks: 65536
+initial words: finite rejection 328 no finite rejection 1720 in cyclic-model tests 1024
+pointed two-copy substructures: 65536 reflections: 11388
+PASS

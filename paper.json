@@ -1,0 +1,27 @@
+{
+  "title": "Weakly most-general conjunctive queries over a fixed schema",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.1.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Deciding whether a weakly most-general fitting query exists is EXPTIME-complete over a fixed unary-binary schema, for general unary conjunctive queries and for tree conjunctive queries. The lower bound holds with one fixed six-element negative example and a fixed ordinary tree query that always fits. We address the fixed-schema conjecture in the revised author version of ten Cate, Dalmau, Funk and Lutz and discuss the overlapping statement in their preliminary PODS paper without a priority claim.",
+  "verification": "Lean 4.33.1 + Mathlib: fixed obstruction, machine synchronization, tree witnesses, strictness, and two reduction equivalences; 15 included and 63 independent standard-only axiom reports. Exact Python checks. The complexity upper bounds are cited and the bit-cost analysis is proved in the manuscript.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, writing, and Lean formalization and verification. This is an independent preprint, not a peer-reviewed journal publication.",
+  "sourceVenue": "Journal of the ACM",
+  "sourceUrl": "https://arxiv.org/html/2206.05080v3#S5.SS5",
+  "problemSources": [
+    {
+      "label": "JACM · §5.5, before Theorem 5.36 (author version)",
+      "url": "https://arxiv.org/html/2206.05080v3#S5.SS5"
+    }
+  ]
+}

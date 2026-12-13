@@ -1,0 +1,63 @@
+'Fixed.To.trans' does not depend on any axioms
+'Fixed.Bad.map' does not depend on any axioms
+'Fixed.Bad.wild' does not depend on any axioms
+'Fixed.Bad.blocks' does not depend on any axioms
+'Fixed.colour_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.colour_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Adj.flip' does not depend on any axioms
+'Fixed.Walk.map' does not depend on any axioms
+'Fixed.Hit.blocks' does not depend on any axioms
+'Fixed.negative_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Plan.Next.unique' depends on axioms: [propext]
+'Fixed.Plan.Next.lt' depends on axioms: [propext, Quot.sound]
+'Fixed.Plan.At.bound' depends on axioms: [propext, Quot.sound]
+'Fixed.Plan.At.inv' does not depend on any axioms
+'Fixed.Plan.At.unique' depends on axioms: [propext]
+'Fixed.Plan.valid' does not depend on any axioms
+'Fixed.Plan.node_ext' depends on axioms: [propext]
+'Fixed.Plan.bounded_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Plan.go' does not depend on any axioms
+'Fixed.Plan.source' does not depend on any axioms
+'Fixed.Plan.rank' depends on axioms: [propext]
+'Fixed.Plan.parent' depends on axioms: [propext]
+'Fixed.Plan.safe' does not depend on any axioms
+'Fixed.Plan.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Plan.subholds' does not depend on any axioms
+'Fixed.Plan.cert' does not depend on any axioms
+'Fixed.Plan.graph_bad' does not depend on any axioms
+'Fixed.Plan.realiseStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Plan.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Plan.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Plan.reflect_bad' does not depend on any axioms
+'Fixed.Plan.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Walk.extend' does not depend on any axioms
+'Fixed.Walk.sequence' depends on axioms: [propext, Quot.sound]
+'Fixed.chain.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.chain.criterion' depends on axioms: [propext]
+'Fixed.chain.consecutive' depends on axioms: [propext]
+'Fixed.chain.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.chain.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.chain.depth' depends on axioms: [propext, Quot.sound]
+'Fixed.chain.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.chain.map' depends on axioms: [propext, Quot.sound]
+'Fixed.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.product' depends on axioms: [Classical.choice, Quot.sound]
+'Fixed.Machine.guard' does not depend on any axioms
+'Fixed.Machine.unmarked' does not depend on any axioms
+'Fixed.Machine.step_edge' does not depend on any axioms
+'Fixed.Machine.read_edge' does not depend on any axioms
+'Fixed.Machine.bad' does not depend on any axioms
+'Fixed.Machine.rejects' does not depend on any axioms
+'Fixed.Machine.encode' does not depend on any axioms
+'Fixed.Machine.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.size_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Guard.pull' does not depend on any axioms
+'Fixed.Bad.push' does not depend on any axioms
+'Fixed.Machine.fits_iff' depends on axioms: [Classical.choice, Quot.sound]
+'Fixed.Machine.yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.Machine.promise' depends on axioms: [propext, Classical.choice, Quot.sound]
