@@ -14,6 +14,7 @@ keywords:
   - alternating machines
   - formal verification
 repository-code: https://github.com/zianyan233/fixed-schema-cq-fitting
+doi: 10.5281/zenodo.25142826
 preferred-citation:
   type: unpublished
   title: "Weakly most-general conjunctive queries over a fixed schema"

@@ -1,5 +1,7 @@
 # Weakly most-general conjunctive queries over a fixed schema
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142826.svg)](https://doi.org/10.5281/zenodo.25142826)
+
 [Preprint (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proofs](lean/FixedSchema.lean) · [Exact checks](verification/check.py) · [Assumption audit](AUDIT.md)
 
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Research preprint, 2026
